@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🇫🇷 法国段旅行攻略 · 巴黎&尼斯</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif;background:#f8f6f3;color:#2c2c2c;line-height:1.7}
+/* Hero */
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);color:#fff;padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'🇫🇷';position:absolute;font-size:200px;opacity:0.06;top:-20px;right:-30px;transform:rotate(15deg)}
+.hero h1{font-size:2.2em;font-weight:700;margin-bottom:8px;letter-spacing:2px}
+.hero .sub{font-size:1em;opacity:0.85;margin-bottom:6px}
+.hero .meta{font-size:0.85em;opacity:0.65;margin-top:4px}
+.hero .tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero .tags span{background:rgba(255,255,255,0.15);padding:4px 14px;border-radius:20px;font-size:0.78em;backdrop-filter:blur(4px)}
+/* Tab Nav */
+.nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px auto 10px;max-width:780px;padding:0 16px}
+.nav a{text-decoration:none;color:#555;font-size:13px;padding:6px 14px;border-radius:20px;background:#fff;border:1px solid #ddd;transition:.2s}
+.nav a:hover{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+/* Container */
+.container{max-width:780px;margin:0 auto;padding:0 16px}
+/* Section */
+.section{margin:30px 0}
+.section-title{font-size:1.3em;font-weight:700;color:#1a1a2e;padding-bottom:10px;border-bottom:3px solid #e74c3c;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+/* Day Card */
+.day-card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:24px;overflow:hidden;transition:box-shadow .2s}
+.day-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.day-header{background:#1a1a2e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.day-header .day-num{font-size:1.1em;font-weight:700}
+.day-header .day-route{font-size:0.85em;opacity:0.8}
+.day-header .toggle{font-size:0.9em;opacity:0.6;transition:transform .3s}
+.day-body{padding:18px 20px}
+/* Timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:linear-gradient(to bottom,#e74c3c,#f39c12)}
+.tl-item{position:relative;margin-bottom:14px;padding-left:8px}
+.tl-item::before{content:'';position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:#e74c3c;border:2px solid #fff;box-shadow:0 0 0 2px #e74c3c}
+.tl-item .time{font-weight:700;color:#e74c3c;font-size:0.85em}
+.tl-item .desc{font-size:0.92em;color:#444;margin-top:2px}
+.tl-item .note{font-size:0.82em;color:#888;margin-top:2px}
+.tl-item .tag{display:inline-block;background:#fff3e0;color:#e67e22;padding:1px 8px;border-radius:10px;font-size:0.75em;margin-left:4px}
+.tl-item .tag-red{background:#fce4ec;color:#e53935}
+.tl-item .tag-green{background:#e8f5e9;color:#43a047}
+/* Route bar */
+.route-bar{background:linear-gradient(135deg,#fdf2e9,#fef9f4);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.88em;border:1px solid #f0e6d8}
+.route-bar .arrow{color:#e74c3c;font-weight:700;margin:0 4px}
+.route-bar .loc{font-weight:600;color:#2c2c2c}
+.route-bar .info{color:#888;font-size:0.82em;margin-left:2px}
+/* Info box */
+.info-box{background:#f0f4ff;border-radius:10px;padding:12px 16px;margin:12px 0;font-size:0.88em;border-left:4px solid #3498db}
+.info-box.warn{background:#fff8e1;border-left-color:#f39c12}
+.info-box.alert{background:#fce4ec;border-left-color:#e53935}
+/* Outfit */
+.outfit{background:linear-gradient(135deg,#f3e5f5,#fce4ec);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:0.85em;display:flex;gap:8px;flex-wrap:wrap}
+.outfit .label{font-weight:600;color:#7b1fa2}
+/* Bookings */
+.booking-tag{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:12px;font-size:0.78em;margin:2px 4px}
+.booking-tag.red{background:#fce4ec;color:#c62828}
+/* Weather */
+.weather-strip{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.weather-item{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:6px 12px;text-align:center;font-size:0.82em;flex:1;min-width:70px}
+.weather-item .city{font-weight:600;color:#333}
+.weather-item .temp{color:#e74c3c;font-size:1.1em;font-weight:700}
+/* Budget */
+.budget-section{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.budget-table{width:100%;border-collapse:collapse;font-size:0.88em;margin-top:10px}
+.budget-table th,.budget-table td{padding:8px 12px;text-align:left;border-bottom:1px solid #eee}
+.budget-table th{background:#f8f6f3;font-weight:600;color:#555}
+.budget-table .total{font-weight:700;background:#fff3e0;color:#e67e22}
+/* Tips 样式 */
+.tip-block{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.tip-block ul{padding-left:20px;font-size:0.9em;color:#555}
+.tip-block li{margin-bottom:6px}
+.tip-cat{font-weight:600;color:#e74c3c;margin-bottom:4px;margin-top:14px}
+.tip-cat:first-child{margin-top:0}
+/* Responsive */
+@media(max-width:600px){.hero h1{font-size:1.6em}.day-header{padding:14px 16px}.day-body{padding:14px 16px}.route-bar{font-size:0.82em}.tl-item .desc{font-size:0.88em}.nav a{font-size:12px;padding:4px 10px}}
+/* Sticky nav (appears on scroll) */
+.sticky-nav{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid #eee;padding:0 16px;display:none}
+.sticky-nav a{display:inline-block;padding:12px 14px;font-size:0.82em;color:#555;text-decoration:none;transition:color .2s}
+.sticky-nav a:hover{color:#e74c3c}
+/* Bottombar (mobile) */
+.bottombar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-top:1px solid #eee;padding:10px 16px;text-align:center;font-size:0.8em;color:#888;display:none;z-index:100}
+/* Scroll to top */
+.scroll-top{position:fixed;bottom:80px;right:20px;width:44px;height:44px;border-radius:50%;background:#1a1a2e;color:#fff;border:none;font-size:1.2em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.2);display:none;z-index:99;transition:opacity .3s}
+.scroll-top.show{display:block}
+/* 待买标记 */
+.buy-badge{display:inline-block;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:8px;font-size:0.72em;margin-left:2px;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>🇫🇷 法国段旅行攻略</h1>
+  <div class="sub">🗼 巴黎 · 🌊 尼斯 · 🏖️ 昂蒂布</div>
+  <div class="meta">2026年8月4日 周一 — 8月8日 周六 · 法式浪漫5日</div>
+  <div class="tags">
+    <span>🗼 巴黎 8.4-8.6</span>
+    <span>🌊 南法 8.6-8.8</span>
+    <span>🚄 Ouigo高铁</span>
+    <span>✈️ 法国泛航</span>
+    <span>💑 双人游</span>
+    <span>🎨 卢浮宫</span>
+    <span>🏛️ 凡尔赛宫</span>
+    <span>🪂 帆伞</span>
+  </div>
+</div>
+
+<!-- Sticky nav -->
+<div class="sticky-nav" id="stickyNav">
+  <a href="#day1">8.4 巴黎出发</a>
+  <a href="#day2">8.5 巴黎全天</a>
+  <a href="#day3">8.6 巴黎→尼斯</a>
+  <a href="#day4">8.7 尼斯全天</a>
+  <a href="#day5">8.8 昂蒂布</a>
+  <a href="#budget">💰 预算</a>
+  <a href="#tips">💡 贴士</a>
+</div>
+
+<!-- Tab Navigation -->
+<div class="nav">
+  <a href="#day1">8.4 巴黎出发</a>
+  <a href="#day2">8.5 巴黎全天</a>
+  <a href="#day3">8.6 巴黎→尼斯</a>
+  <a href="#day4">8.7 尼斯全天</a>
+  <a href="#day5">8.8 昂蒂布→日内瓦</a>
+  <a href="#budget">💰 预算</a>
+  <a href="#tips">💡 贴士</a>
+</div>
+
+<div class="container">
+
+<!-- Weather Overview -->
+<div class="section" style="margin-top:20px">
+  <div class="section-title">🌡️ 法国段天气概览</div>
+  <div class="weather-strip">
+    <div class="weather-item">
+      <div class="city">🗼 巴黎</div>
+      <div class="temp">18-26°C</div>
+      <div>早晚偏凉</div>
+    </div>
+    <div class="weather-item">
+      <div class="city">🌊 尼斯</div>
+      <div class="temp">22-30°C</div>
+      <div>阳光强烈</div>
+    </div>
+    <div class="weather-item">
+      <div class="city">🏖️ 昂蒂布</div>
+      <div class="temp">22-28°C</div>
+      <div>海风凉爽</div>
+    </div>
+    <div class="weather-item">
+      <div class="city">🌧️ 降水</div>
+      <div class="temp">少雨</div>
+      <div>8月晴为主</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DAY 1 - 8.4 周二 ========== -->
+<div class="day-card" id="day1">
+  <div class="day-header">
+    <div>
+      <div class="day-num">Day 1 · 8月4日 周二</div>
+      <div class="day-route">北京 → 布鲁塞尔 → 巴黎</div>
+    </div>
+    <div class="toggle">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="route-bar">
+      <span class="loc">✈️ 北京首都</span><span class="arrow">→</span>
+      <span class="loc">✈️ 布鲁塞尔</span><span class="arrow">→</span>
+      <span class="loc">🚄 Ouigo TGV</span><span class="arrow">→</span>
+      <span class="loc">🗼 巴黎 (Gare du Nord)</span>
+      <span class="info">全程约14h</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="time">03:00 - 06:50</div>
+        <div class="desc">✈️ 北京 → 布鲁塞尔（海南航空）</div>
+        <div class="note">机上过夜航班，约10h；穿黑色薄长袖防晒服（空调冷）</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">08:30 - 13:00</div>
+        <div class="desc">🏠 布鲁塞尔 · 回住处换行李箱 + 吃午餐</div>
+        <div class="note">短暂停留，补充能量🚶</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">13:38 - 16:42</div>
+        <div class="desc">🚄 Ouigo 高铁 → 巴黎 <span class="tag-green">37€ 已支付</span></div>
+        <div class="note">廉价高铁，行李尺寸严格注意</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">17:00 - 18:00</div>
+        <div class="desc">🏨 入住 Hotel Odyssey Paris（1区）</div>
+        <div class="note">📍 距卢浮宫仅400m！2晚 253.64€ ✅已付不可退</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">18:00 - 20:00</div>
+        <div class="desc">🌆 玛黑区（Le Marais）晚餐 + 漫步</div>
+        <div class="note">巴黎最文艺街区，可丽饼+法棍三明治🥖</div>
+      </div>
+    </div>
+
+    <div class="outfit">
+      <span class="label">👔 他穿搭：</span>黑色短袖 + 黑色薄长裤 + 黑色薄长袖防晒服
+      <span style="margin-left:12px;opacity:0.7;font-size:0.9em">飞机上过夜 · 巴黎傍晚16-18°C偏凉</span>
+    </div>
+
+    <div class="info-box alert">
+      ⚠️ 飞机空调冷+巴黎傍晚16-18°C → 防晒服穿身上，下飞机不冷；玛黑区很多精品店开到20:00
+    </div>
+  </div>
+</div>
+
+<!-- ========== DAY 2 - 8.5 周三 ========== -->
+<div class="day-card" id="day2">
+  <div class="day-header">
+    <div>
+      <div class="day-num">Day 2 · 8月5日 周三</div>
+      <div class="day-route">巴黎全天深度游 · 卢浮宫·铁塔夜景</div>
+    </div>
+    <div class="toggle">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="route-bar">
+      <span class="loc">🗼 凯旋门</span><span class="arrow">🚇</span>
+      <span class="loc">🏛️ 卢浮宫 10:30</span><span class="arrow">🚶</span>
+      <span class="loc">🌿 杜乐丽花园</span><span class="arrow">🚇</span>
+      <span class="loc">⛪ 巴黎圣母院</span><span class="arrow">🚢</span>
+      <span class="loc">🌉 塞纳河游船</span><span class="arrow">🚶</span>
+      <span class="loc">🗼 埃菲尔铁塔登顶</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="time">08:30 - 09:30</div>
+        <div class="desc">☀️ 凯旋门拍照 + 香榭丽舍大街口</div>
+        <div class="note">清晨光线好，游客少，Arc de Triomphe最佳打卡时间</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">09:30 - 09:45</div>
+        <div class="desc">🚇 地铁1号线 → 卢浮宫（Palais Royal站）</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">10:30 - 14:30</div>
+        <div class="desc">🏛️ 卢浮宫 4小时深度游 <span class="tag-green">✅ 已预约10:30 · 54€ 已付</span></div>
+        <div class="note">三大镇馆必看：蒙娜丽莎·维纳斯·胜利女神；建议优先黎塞留馆</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">14:30 - 15:30</div>
+        <div class="desc">🥪 卢浮宫附近午餐</div>
+        <div class="note">可去Rue Saint-Honoré觅食</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">15:30 - 16:30</div>
+        <div class="desc">🌤️ 杜乐丽花园 → 协和广场（有时间就逛）</div>
+        <div class="note">花园露天咖啡馆坐一坐，看方尖碑</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">17:00 - 18:30</div>
+        <div class="desc">⛪ 巴黎圣母院（外观）</div>
+        <div class="note">仍在修复中，外观打卡即可；逛西岱岛</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">19:00 - 20:00</div>
+        <div class="desc">🚢 塞纳河游船 <span class="tag">现场购票</span></div>
+        <div class="note">黄昏游船超浪漫✨ 经过铁塔时拍照最佳</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">20:30 - 21:00</div>
+        <div class="desc">🗼 埃菲尔铁塔登顶 · 夜景 <span class="tag-red">⚠️ 7月5号放二层票</span></div>
+        <div class="note">余瑞钦买票！或现场买；约20:30入场看日落+夜景🌃</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">21:00 - 22:00</div>
+        <div class="desc">🌃 战神广场（Champ de Mars）晚餐</div>
+        <div class="note">铁塔灯光秀下野餐 — 带瓶酒+奶酪，最巴黎的夜晚🥂</div>
+      </div>
+    </div>
+
+    <div class="outfit">
+      <span class="label">👔 他穿搭：</span>浅黄色短袖衬衫 + 浅黄色短裤
+      <span style="margin-left:12px">👗 她穿搭：</span>橙色汉元素短裙
+    </div>
+
+    <div class="info-box warn">
+      💡 卢浮宫至少留4小时；塞纳河游船选日落班次（约19:00-20:00最佳）；铁塔登顶——7.5准时抢票或现场排队
+    </div>
+  </div>
+</div>
+
+<!-- ========== DAY 3 - 8.6 周四 ========== -->
+<div class="day-card" id="day3">
+  <div class="day-header">
+    <div>
+      <div class="day-num">Day 3 · 8月6日 周四</div>
+      <div class="day-route">凡尔赛宫 → 巴黎 → 飞尼斯</div>
+    </div>
+    <div class="toggle">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="route-bar">
+      <span class="loc">🏛️ 凡尔赛宫</span><span class="arrow">🚇 RER C</span>
+      <span class="loc">🗼 巴黎取行李</span><span class="arrow">🚇 Orlyval</span>
+      <span class="loc">✈️ 奥利机场 ORY</span><span class="arrow">✈️ 泛航</span>
+      <span class="loc">🌊 尼斯 NCE</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="time">07:30 - 08:00</div>
+        <div class="desc">☕ 起床 · 退房 · 行李寄存酒店</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">08:00 - 08:45</div>
+        <div class="desc">🚇 RER C线 → 凡尔赛宫（Versailles-Château）</div>
+        <div class="note">约40分钟车程，买Zones 1-4车票</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">08:45 - 12:00</div>
+        <div class="desc">🏛️ 凡尔赛宫 3小时精逛 <span class="tag-green">✅ 已预定已付 · 67€ 两人</span></div>
+        <div class="note">镜厅（必看）· 皇家花园 · 玛丽·安托瓦内特庄园</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">12:00 - 12:40</div>
+        <div class="desc">🚇 RER C 回巴黎</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">12:40 - 13:30</div>
+        <div class="desc">🥪 左岸（Rive Gauche）午餐</div>
+        <div class="note">圣日耳曼街区，文艺咖啡馆林立</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">13:30 - 14:00</div>
+        <div class="desc">🏠 回住宿取行李</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">14:00 - 15:00</div>
+        <div class="desc">🚇 前往奥利机场（RER C + Orlyval / Orlybus）</div>
+        <div class="note">Orlyval €12.10/人，更快但贵；Orlybus €11.20/人</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">15:00 - 17:45</div>
+        <div class="desc">🧳 值机 + 候机</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">18:10 - 19:35</div>
+        <div class="desc">✈️ 巴黎 ORY → 尼斯 NCE <span class="tag-green">法国泛航 243€ 已付</span></div>
+        <div class="note">1h25m飞行；廉价航司注意行李重量</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">20:00 - 20:30</div>
+        <div class="desc">🏨 入住 · 伊维利亚酒店（Evelia Hotels）</div>
+        <div class="note">📍 距Nice-Ville火车站510m；2晚 290.47€ ⏳已预订未付款</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">20:30 - 21:30</div>
+        <div class="desc">🍽️ 尼斯老城（Vieux Nice）晚餐</div>
+        <div class="note">第一顿南法海鲜🦐 Socca鹰嘴豆薄饼必试</div>
+      </div>
+    </div>
+
+    <div class="outfit">
+      <span class="label">👔 他穿搭：</span>绿色系衣服 <span class="buy-badge">需买</span>
+      <span style="margin-left:12px">👗 她穿搭：</span>绿色法式茶歇裙
+      <span style="margin-left:12px;opacity:0.7;font-size:0.9em">南法温度↑ 可脱外套</span>
+    </div>
+
+    <div class="info-box warn">
+      💡 凡尔赛宫不排队秘诀：08:00前到宫门！下午回程取行李时间较紧，在凡尔赛不要超时；泛航值机口通常在3号航站楼
+    </div>
+  </div>
+</div>
+
+<!-- ========== DAY 4 - 8.7 周五 ========== -->
+<div class="day-card" id="day4">
+  <div class="day-header">
+    <div>
+      <div class="day-num">Day 4 · 8月7日 周五</div>
+      <div class="day-route">尼斯全天 · 市集·帆伞·海滩躺平</div>
+    </div>
+    <div class="toggle">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="route-bar">
+      <span class="loc">🛍️ 萨雷亚市集</span><span class="arrow">🚶</span>
+      <span class="loc">⛵ 港口·帆伞</span><span class="arrow">🚶</span>
+      <span class="loc">🍝 老城午餐</span><span class="arrow">🚶</span>
+      <span class="loc">🏖️ 海滩游泳躺平</span><span class="arrow">🚶</span>
+      <span class="loc">🌅 英国人大道日落</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="time">08:30 - 10:00</div>
+        <div class="desc">🛍️ 萨雷亚广场市集（Cours Saleya） + 老城散步</div>
+        <div class="note">清早市集最新鲜！水果·橄榄·薰衣草蜂蜜·鲜花💐</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">11:00 - 12:00</div>
+        <div class="desc">🪂 帆伞 Parasailing！ <span class="tag">现场港口订 2人~100€</span></div>
+        <div class="note">快艇拖伞海上飞15-20分钟，超爽！提前15分钟到港口</div>
+      </div>
+      <div class="tl-item">
+        <div class="time" style="opacity:0.7">11:00 - 12:00</div>
+        <div class="desc" style="opacity:0.7">🏍️ 水上摩托 Jet Ski（二选一）</div>
+        <div class="note">二人一艇~€70-100/30分钟，更刺激但会湿透</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">12:00 - 12:30</div>
+        <div class="desc">🚿 回住宿冲洗换衣</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">12:30 - 13:30</div>
+        <div class="desc">🥪 老城午餐</div>
+        <div class="note">推荐：Ratatouille炖菜、海鲜意面、白葡萄酒</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">13:30 - 17:00</div>
+        <div class="desc">🏖️ 海滩休息 · 下海游泳！或回酒店睡觉</div>
+        <div class="note">最热时段泡海🏊 鹅卵石海滩穿洞洞鞋！带水+防晒</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">17:00 - 18:00</div>
+        <div class="desc">🌊 英国人大道（Promenade des Anglais）散步</div>
+        <div class="note">可骑电动共享单车，海风渐凉，看日落</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">19:00 - 20:30</div>
+        <div class="desc">🍽️ 老城晚餐</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">21:00+</div>
+        <div class="desc">🌃 海边夜生活 · 城堡山看夜景</div>
+      </div>
+    </div>
+
+    <div class="outfit">
+      <span class="label">👔 他穿搭：</span>白色/黄色速干T恤 + 沙滩花短裤 <span class="buy-badge">需买</span> + 洞洞鞋
+      <span style="margin-left:12px">👗 她穿搭：</span>黄色泳装 + 洞洞鞋 / 牛仔短裤 + 橙色吊带
+      <div style="width:100%;font-size:0.82em;color:#888;margin-top:2px">☝ 备件干T恤晚餐换</div>
+    </div>
+
+    <div class="info-box alert">
+      ⚠️ 防晒！南法地中海紫外线极强（SPF50+）；城堡山公园免费值得去；水上项目可提前WhatsApp联系Superfly Watersports
+    </div>
+  </div>
+</div>
+
+<!-- ========== DAY 5 - 8.8 周六 ========== -->
+<div class="day-card" id="day5">
+  <div class="day-header">
+    <div>
+      <div class="day-num">Day 5 · 8月8日 周六</div>
+      <div class="day-route">昂蒂布一日游 → 飞日内瓦</div>
+    </div>
+    <div class="toggle">▼</div>
+  </div>
+  <div class="day-body">
+    <div class="route-bar">
+      <span class="loc">🚄 Nice</span><span class="arrow">🚄 15min</span>
+      <span class="loc">🏖️ 昂蒂布·Cap d'Antibes</span><span class="arrow">🚶</span>
+      <span class="loc">🎨 毕加索博物馆</span><span class="arrow">🚄 回 Nice</span>
+      <span class="loc">✈️ 尼斯机场</span><span class="arrow">✈️ 易捷</span>
+      <span class="loc">🇨🇭 日内瓦</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="time">09:30 - 10:00</div>
+        <div class="desc">🚄 Nice-Ville → Antibes（TER列车 15min）</div>
+        <div class="note">€5-7/人，班次密集</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">10:00 - 12:00</div>
+        <div class="desc">🏖️ Cap d'Antibes 海岸线徒步</div>
+        <div class="note">绝美地中海悬崖步道🌊 碧蓝海水超震撼！必去！</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">12:00 - 13:00</div>
+        <div class="desc">🎨 毕加索博物馆（Musée Picasso）<span class="tag">现场购票</span></div>
+        <div class="note">毕加索曾在此居住创作，城堡改建的博物馆</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">13:00 - 14:30</div>
+        <div class="desc">🥪 昂蒂布老港午餐</div>
+        <div class="note">推荐海鲜拼盘配白葡萄酒🦐</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">14:30 - 16:30</div>
+        <div class="desc">🏖️ 昂蒂布海滩 / 小镇闲逛</div>
+        <div class="note">南法隐藏宝石，鲜花小镇，毕加索曾住16年</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">16:30 - 17:15</div>
+        <div class="desc">🚄 Antibes → Nice（TER 15min）</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">17:15 - 18:00</div>
+        <div class="desc">🏠 回住宿取行李</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">18:00 - 18:25</div>
+        <div class="desc">🚃 有轨电车2号线 → 尼斯机场（25min）</div>
+        <div class="note">€1.70/人，90分钟有效，超方便</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">18:50 - 21:00</div>
+        <div class="desc">🧳 值机 · 候机</div>
+        <div class="note">易捷航空在T2航站楼</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">21:50 - 22:50</div>
+        <div class="desc">✈️ 尼斯 NCE → 日内瓦 GVA <span class="tag-green">易捷航空 208.69€ 已付</span></div>
+        <div class="note">1h飞行；注意易捷行李限额</div>
+      </div>
+      <div class="tl-item">
+        <div class="time">23:00 - 23:30</div>
+        <div class="desc">🏨 入住 · ibis Geneve Centre Nations</div>
+        <div class="note">97CHF ⏳已预订未付款；距Cornavin火车站步行可达</div>
+      </div>
+    </div>
+
+    <div class="outfit">
+      <span class="label">👔 他穿搭：</span>白色短袖 + 蓝色短裤
+      <span style="margin-left:12px">👗 她穿搭：</span>蓝色吊带裙
+      <span style="margin-left:12px;opacity:0.7;font-size:0.9em">适合徒步+小镇+候机</span>
+    </div>
+
+    <div class="info-box warn">
+      💡 昂蒂布是南法隐藏宝藏！Cap d'Antibes海岸线徒步是整段旅行最精华之一。毕加索博物馆现场买票即可。有轨电车去机场是尼斯最省钱交通方式
+    </div>
+  </div>
+</div>
+
+<!-- ========== BUDGET SECTION ========== -->
+<div class="section" id="budget">
+  <div class="section-title">💰 法国段预算汇总</div>
+  <div class="budget-section">
+    <table class="budget-table">
+      <tr><th>项目</th><th>金额</th><th>状态</th></tr>
+      <tr><td>布鲁塞尔→巴黎 Ouigo 高铁</td><td>37€</td><td>✅ 已支付</td></tr>
+      <tr><td>巴黎 Hotel Odyssey 2晚</td><td>253.64€</td><td>✅ 已付不可退</td></tr>
+      <tr><td>卢浮宫门票 2人</td><td>54€</td><td>✅ 已预定已付</td></tr>
+      <tr><td>凡尔赛宫门票 2人</td><td>67€</td><td>✅ 已预定已付</td></tr>
+      <tr><td>塞纳河游船 2人</td><td>—</td><td>⏳ 现场购票</td></tr>
+      <tr><td>埃菲尔铁塔登顶 2人</td><td>—</td><td>⏳ 7.5放票 / 现场买</td></tr>
+      <tr><td>巴黎→尼斯 法国泛航</td><td>243€</td><td>✅ 已支付</td></tr>
+      <tr><td>尼斯 伊维利亚酒店 2晚</td><td>290.47€</td><td>⏳ 已预订未付款</td></tr>
+      <tr><td>帆伞 Parasailing 2人</td><td>~100€</td><td>⏳ 现场付</td></tr>
+      <tr><td>Jet Ski 水上摩托（可选）</td><td>~70-100€</td><td>⏳ 现场付</td></tr>
+      <tr><td>昂蒂布 毕加索博物馆 2人</td><td>—</td><td>⏳ 现场购票</td></tr>
+      <tr><td>尼斯→日内瓦 易捷航空</td><td>208.69€</td><td>✅ 已支付</td></tr>
+      <tr><td>日内瓦 ibis 酒店 1晚</td><td>97 CHF</td><td>⏳ 已预订未付款</td></tr>
+      <tr class="total"><td colspan="2">已付小计：863.33€</td><td>✅</td></tr>
+      <tr class="total"><td colspan="2">待付小计：~290.47€ + 97CHF + ~180€（现场）</td><td>⏳</td></tr>
+    </table>
+    <div style="font-size:0.82em;color:#888;margin-top:8px;text-align:center">
+      已付部分 = 37 + 253.64 + 54 + 67 + 243 + 208.69 = 863.33€ ✅
+    </div>
+  </div>
+</div>
+
+<!-- ========== TIPS SECTION ========== -->
+<div class="section" id="tips" style="margin-bottom:80px">
+  <div class="section-title">💡 法国段旅行贴士</div>
+  <div class="tip-block">
+
+    <div class="tip-cat">🚇 交通指南</div>
+    <ul>
+      <li>巴黎地铁发达，建议买10次票 Carnet（约19€），比单买划算</li>
+      <li>RER C线前往凡尔赛宫约40分钟，需买Zones 1-4票</li>
+      <li>奥利机场交通：Orlyval €12.10（快）或 Orlybus €11.20（慢）</li>
+      <li>尼斯有轨电车 €1.70/次，90分钟有效转乘</li>
+      <li>TER火车Nice-Ville↔Antibes 15min €5-7，班次密集不用提前买</li>
+    </ul>
+
+    <div class="tip-cat">🍽️ 美食必吃</div>
+    <ul>
+      <li>🇫🇷 巴黎玛黑区：可丽饼Crêpe、法棍三明治、马卡龙</li>
+      <li>🇫🇷 巴黎左岸：拉丁区可找€10-15 plat du jour</li>
+      <li>🇫🇷 尼斯老城：Socca（鹰嘴豆薄饼）、Ratatouille炖菜、海鲜拼盘</li>
+      <li>🇫🇷 萨雷亚市集：新鲜水果、橄榄、薰衣草蜂蜜、奶酪</li>
+      <li>🇫🇷 昂蒂布老港：海鲜拼盘配普罗旺斯桃红葡萄酒</li>
+      <li>🥐 法国面包店：每天早上去Boulangerie买新鲜可颂</li>
+    </ul>
+
+    <div class="tip-cat">⚠️ 避坑指南</div>
+    <ul>
+      <li>❌ 景点旁餐厅又贵又一般 → ✅ 多走两条街，找本地人排队的店</li>
+      <li>❌ 埃菲尔铁塔登顶现场排长队 → ✅ 提前网上买票或7.5蹲点抢二层票</li>
+      <li>❌ 尼斯海滩全是鹅卵石不好走 → ✅ 必带洞洞鞋或沙滩鞋</li>
+      <li>❌ 南法14:00-16:00暴晒不要在外面走 → ✅ 泡海或回酒店午休</li>
+      <li>❌ 不要穿高跟鞋去南法 → ✅ 洞洞鞋+平底凉鞋就够了</li>
+      <li>❌ 巴黎地铁小心扒手 → ✅ 背包背前面，手机关好</li>
+    </ul>
+
+    <div class="tip-cat">💑 浪漫时刻（必做清单）</div>
+    <ul>
+      <li>🌅 塞纳河游船 + 铁塔夜景 → 巴黎最经典浪漫组合</li>
+      <li>🏖️ 尼斯海滩傍晚 → 海风中牵手散步，看夕阳染红地中海</li>
+      <li>⛵ 昂蒂布 Cap d'Antibes 悬崖徒步 → 两人独享蔚蓝海岸线</li>
+      <li>🪂 一起飞帆伞 → 海上牵着手飞，独一无二的回忆</li>
+      <li>🗼 战神广场野餐看铁塔灯光秀 → 带瓶酒+奶酪，最巴黎的夜晚🥂</li>
+      <li>🛍️ 萨雷亚广场市集 → 一起挑鲜花，阳光明媚的南法早晨</li>
+    </ul>
+
+  </div>
+</div>
+
+</div>
+
+<!-- Bottombar (mobile) -->
+<div class="bottombar" id="bottombar">
+  🇫🇷 巴黎 · 尼斯 · 昂蒂布 · 8月4日-8月8日
+</div>
+
+<!-- Scroll top button -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+<script>
+// Day card toggle — click header to expand/collapse
+document.querySelectorAll('.day-header').forEach(function(hdr){
+  hdr.addEventListener('click', function(){
+    var body = this.nextElementSibling;
+    var toggle = this.querySelector('.toggle');
+    if(body.style.display === 'none'){
+      body.style.display = 'block';
+      toggle.textContent = '▼';
+    } else {
+      body.style.display = 'none';
+      toggle.textContent = '▶';
+    }
+  });
+});
+
+// Sticky nav + bottombar + scroll-top — show/hide on scroll
+var stickyNav = document.getElementById('stickyNav');
+var bottombar = document.getElementById('bottombar');
+var scrollBtn = document.getElementById('scrollTop');
+
+function updateUI(){
+  if(window.scrollY > 200){
+    stickyNav.style.display = (window.innerWidth > 768) ? 'block' : 'none';
+    bottombar.style.display = (window.innerWidth <= 768) ? 'block' : 'none';
+    scrollBtn.classList.add('show');
+  } else {
+    stickyNav.style.display = 'none';
+    bottombar.style.display = 'none';
+    scrollBtn.classList.remove('show');
+  }
+}
+
+window.addEventListener('scroll', updateUI);
+window.addEventListener('resize', function(){
+  if(window.scrollY > 200){
+    stickyNav.style.display = (window.innerWidth > 768) ? 'block' : 'none';
+    bottombar.style.display = (window.innerWidth <= 768) ? 'block' : 'none';
+  }
+});
+
+// Tab nav (pills) smooth scroll
+document.querySelectorAll('.nav a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+// Sticky nav smooth scroll
+document.querySelectorAll('.sticky-nav a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+</body>
+</html>
